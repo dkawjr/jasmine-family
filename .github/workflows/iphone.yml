@@ -1,0 +1,17 @@
+name: iPhone simulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'site/people.json', '.github/workflows/iphone.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: xcodebuild -project ios/JasmineFamily.xcodeproj -scheme JasmineFamily -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -configuration Release CODE_SIGNING_ALLOWED=NO build

@@ -1,0 +1,40 @@
+{
+  "id": "/jasmine-family/",
+  "name": "Jasmine’s Family Archive",
+  "short_name": "Jasmine’s Tree",
+  "description": "Family tree, stories, photographs and records",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#faf6ea",
+  "theme_color": "#123e39",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Family tree",
+      "url": "./#tree"
+    },
+    {
+      "name": "Cool Lore",
+      "url": "./#cool-lore"
+    },
+    {
+      "name": "Share a memory",
+      "url": "./#contribute"
+    }
+  ]
+}

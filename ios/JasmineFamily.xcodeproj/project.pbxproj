@@ -1,0 +1,183 @@
+// !$*UTF8*$!
+{
+"archiveVersion" = 1;
+"classes" = {
+};
+"objectVersion" = 56;
+"objects" = {
+"DD192EAF368749D3BE499001" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "sourcecode.swift";
+"path" = "JasmineFamily/Roots.swift";
+"sourceTree" = "<group>";
+};
+"DD192EAF368749D3BE49900B" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "DD192EAF368749D3BE499001";
+};
+"DD192EAF368749D3BE499002" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "folder.assetcatalog";
+"path" = "JasmineFamily/Assets.xcassets";
+"sourceTree" = "<group>";
+};
+"DD192EAF368749D3BE49900C" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "DD192EAF368749D3BE499002";
+};
+"DD192EAF368749D3BE499003" = {
+"isa" = "PBXFileReference";
+"lastKnownFileType" = "text.json";
+"path" = "../site/people.json";
+"sourceTree" = "<group>";
+};
+"DD192EAF368749D3BE49900D" = {
+"isa" = "PBXBuildFile";
+"fileRef" = "DD192EAF368749D3BE499003";
+};
+"DD192EAF368749D3BE499004" = {
+"isa" = "PBXFileReference";
+"explicitFileType" = "wrapper.application";
+"includeInIndex" = 0;
+"path" = "JasmineFamily.app";
+"sourceTree" = "BUILT_PRODUCTS_DIR";
+};
+"DD192EAF368749D3BE499005" = {
+"isa" = "PBXGroup";
+"children" = ("DD192EAF368749D3BE499004", );
+"name" = "Products";
+"sourceTree" = "<group>";
+};
+"DD192EAF368749D3BE499006" = {
+"isa" = "PBXGroup";
+"children" = ("DD192EAF368749D3BE499001", "DD192EAF368749D3BE499002", "DD192EAF368749D3BE499003", "DD192EAF368749D3BE499005", );
+"sourceTree" = "<group>";
+};
+"DD192EAF368749D3BE499007" = {
+"isa" = "PBXSourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("DD192EAF368749D3BE49900B", );
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"DD192EAF368749D3BE499008" = {
+"isa" = "PBXResourcesBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ("DD192EAF368749D3BE49900C", "DD192EAF368749D3BE49900D", );
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"DD192EAF368749D3BE499009" = {
+"isa" = "PBXFrameworksBuildPhase";
+"buildActionMask" = 2147483647;
+"files" = ();
+"runOnlyForDeploymentPostprocessing" = 0;
+};
+"DD192EAF368749D3BE499014" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+"SDKROOT" = "iphoneos";
+"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+"CLANG_ENABLE_MODULES" = "YES";
+"SWIFT_VERSION" = "5.0";
+"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+"DEBUG_INFORMATION_FORMAT" = "dwarf";
+};
+};
+"DD192EAF368749D3BE499016" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Debug";
+"buildSettings" = {
+"PRODUCT_NAME" = "JasmineFamily";
+"PRODUCT_BUNDLE_IDENTIFIER" = "io.github.dkawjr.JasmineFamily";
+"TARGETED_DEVICE_FAMILY" = "1";
+"CODE_SIGN_STYLE" = "Automatic";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Jasmine Family";
+"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
+"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"SUPPORTS_MACCATALYST" = "NO";
+};
+};
+"DD192EAF368749D3BE499015" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+"SDKROOT" = "iphoneos";
+"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+"CLANG_ENABLE_MODULES" = "YES";
+"SWIFT_VERSION" = "5.0";
+"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+};
+};
+"DD192EAF368749D3BE499017" = {
+"isa" = "XCBuildConfiguration";
+"name" = "Release";
+"buildSettings" = {
+"PRODUCT_NAME" = "JasmineFamily";
+"PRODUCT_BUNDLE_IDENTIFIER" = "io.github.dkawjr.JasmineFamily";
+"TARGETED_DEVICE_FAMILY" = "1";
+"CODE_SIGN_STYLE" = "Automatic";
+"GENERATE_INFOPLIST_FILE" = "YES";
+"INFOPLIST_KEY_CFBundleDisplayName" = "Jasmine Family";
+"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+"INFOPLIST_KEY_ITSAppUsesNonExemptEncryption" = "NO";
+"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+"CURRENT_PROJECT_VERSION" = "1";
+"MARKETING_VERSION" = "1.0";
+"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+"SUPPORTS_MACCATALYST" = "NO";
+};
+};
+"DD192EAF368749D3BE49901E" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("DD192EAF368749D3BE499014", "DD192EAF368749D3BE499015", );
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"DD192EAF368749D3BE499020" = {
+"isa" = "XCConfigurationList";
+"buildConfigurations" = ("DD192EAF368749D3BE499016", "DD192EAF368749D3BE499017", );
+"defaultConfigurationIsVisible" = 0;
+"defaultConfigurationName" = "Release";
+};
+"DD192EAF368749D3BE499028" = {
+"isa" = "PBXNativeTarget";
+"buildConfigurationList" = "DD192EAF368749D3BE499020";
+"buildPhases" = ("DD192EAF368749D3BE499007", "DD192EAF368749D3BE499009", "DD192EAF368749D3BE499008", );
+"buildRules" = ();
+"dependencies" = ();
+"name" = "JasmineFamily";
+"productName" = "JasmineFamily";
+"productReference" = "DD192EAF368749D3BE499004";
+"productType" = "com.apple.product-type.application";
+};
+"DD192EAF368749D3BE499029" = {
+"isa" = "PBXProject";
+"attributes" = {
+"LastUpgradeCheck" = "1600";
+};
+"buildConfigurationList" = "DD192EAF368749D3BE49901E";
+"compatibilityVersion" = "Xcode 14.0";
+"developmentRegion" = "en";
+"knownRegions" = ("en", "Base", );
+"hasScannedForEncodings" = 0;
+"mainGroup" = "DD192EAF368749D3BE499006";
+"productRefGroup" = "DD192EAF368749D3BE499005";
+"projectDirPath" = "";
+"projectRoot" = "";
+"targets" = ("DD192EAF368749D3BE499028", );
+};
+};
+"rootObject" = "DD192EAF368749D3BE499029";
+}

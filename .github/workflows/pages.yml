@@ -1,0 +1,41 @@
+name: Archive Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: jasmine-family-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check.mjs && for f in site/*.js; do node --check "$f"; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: release
+        uses: actions/deploy-pages@v4
+      - name: Verify live page, directory and form
+        run: |
+          for f in index.html archive.json people.json sw.js archive.js; do
+            curl --retry 5 --retry-all-errors -fsSL "https://dkawjr.github.io/jasmine-family/$f?revision=$GITHUB_SHA" -o "/tmp/$f"
+            cmp "site/$f" "/tmp/$f"
+          done
+          curl --retry 3 -fsSL https://jasmine-family-notes.dkawjr.chatgpt.site/ | grep -qi 'Share a memory'
