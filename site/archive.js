@@ -57,19 +57,23 @@ $('#sendQuestion').onclick=async()=>{
 $('#another').onclick=()=>{turn=(turn+1)%prompts[side].length;question()};
 question();
 const guides=[
- {id:'family-photo',title:'Who’s in the photograph?',
+ {id:'family-photo',upload:'Add a photo',caption:'Who is in the photograph, from left to right?',title:'Who’s in the photograph?',
   text:'Look at the photograph together. Ask who took it, what was happening and who is standing just outside the frame. Write down the names from left to right. If two people remember different names, tell us who remembers each one.',
   prompt:'Who do you recognize, and how do you know them?',source:'Library of Congress · Oral histories',
   url:'https://guides.loc.gov/family-history-for-kids/interviews'},
- {id:'wedding',title:'Tracing both families through a wedding',
+ {id:'wedding',upload:'Add a wedding record',caption:'Whose wedding was it? Include a photo or program if you have one.',title:'Tracing both families through a wedding',
   text:'A wedding program can name people missing from a marriage index. Look for the couple, witnesses and attendants. Ask how each person knew the couple. A shared surname alone can’t tell us who was related.',
   prompt:'Where was the wedding, and how did the two families meet?',source:'National Archives · Starting a family history',
   url:'https://www.archives.gov/riverside/how-to-begin-genealogical-research'},
- {id:'navy-books',title:'Finding a sailor in a Navy yearbook',
+ {id:'navy-books',upload:'Add a yearbook page',caption:'Which year, training center or company is on the page?',title:'Finding a sailor in a Navy yearbook',
   text:'Look for the training center, year and company number on the cover or first page. The Navy Department Library lists The Anchor for San Diego, The Keel for Great Lakes and Rudder for Orlando. A group photograph or a handwritten dedication can help someone recognize a face.',
   prompt:'Do you remember a training company, ship or shore station?',source:'Navy Department Library · Training yearbooks',
   url:'https://www.history.navy.mil/research/library/cruise-books/naval-training-and-education-yearbooks.html'},
- {id:'first-home',title:'Remembering a hometown',
+ {id:'clipping',upload:'Add a clipping',caption:'Which newspaper printed this, and about when?',title:'Finding a service announcement in a hometown paper',
+  text:'Which newspaper did the family read? The Navy sent news about sailors and Marines to newspapers where their families lived. Look around the time of a graduation or promotion. If you find a clipping, include the newspaper name, date and page if you know them. Cover street addresses and private numbers.',
+  prompt:'Who saved the newspaper clipping, and what do you remember about that day?',source:'The Globe · January 30, 1986 · page 30 (PDF, 44 MB)',
+  url:'https://media-cdn.dvidshub.net/pubs/pdf_58919.pdf#page=28'},
+ {id:'first-home',upload:'Add a photo or letter',caption:'Where was this taken or sent from? Cover any street addresses.',title:'Remembering a hometown',
   text:'Start with the walk to school, a church, a neighborhood shop or a place everyone met. Ask who lived nearby and what changed when the family moved. A postmark or a school photograph may help date the story. Leave out private street addresses.',
   prompt:'What town do you remember, who was there and about what year was it?',source:'National Archives · Family records',
   url:'https://www.archives.gov/riverside/how-to-begin-genealogical-research'}
@@ -78,7 +82,7 @@ for(const g of guides){
  const node=el('details','guide');
  g.ref='guide-'+g.id;g.type='guide';node.id=g.ref;node.dataset.topic=g.title;
  const links=el('div','links');
- links.append(contribute(g.prompt,'Share a memory',g.ref),correction(g.title,g.ref));
+ links.append(contribute(g.caption,g.upload,g.ref,'record'),contribute(g.prompt,'Share a memory',g.ref),correction(g.title,g.ref));
  node.append(el('summary','',g.title),el('p','',g.text),link(g.source,g.url,'reference'),links);
  $('#guides').append(node);lookup.set(g.ref,g);
 }
@@ -276,7 +280,7 @@ function search(){
  const q=normalize($('#search').value),matches=$('#matches');matches.replaceChildren();
  if(!q)return;
  for(const item of lookup.values()){
-  const haystack=normalize([item.name,item.role,item.bio,item.title,item.date,item.text,item.citation,...(item.aliases||[])].join(' '));
+  const haystack=normalize([item.name,item.role,item.bio,item.title,item.date,item.text,item.citation,item.upload,item.caption,item.prompt,...(item.aliases||[])].join(' '));
   if(haystack.includes(q)){
    const a=link((item.type==='guide'?'Guide · ':'')+(item.name||item.title),'#'+item.ref);
    if(item.type==='guide')a.onclick=()=>{document.getElementById(item.ref).open=true};
