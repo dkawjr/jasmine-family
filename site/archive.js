@@ -8,30 +8,52 @@ const labels={maternal:'Mother’s side',paternal:'Father’s side',all:'Both si
 // Questions invite an account. They are separate from statements about the family.
 const prompts={
  all:[
-  'Think of a family wedding. Who got married, where was it, and who was standing beside them?',
-  'Who moved to a new town? What do you remember about the trip or the first few days there?',
-  'Did anyone serve in the military? What did they tell you about their first assignment?',
-  'Picture a holiday meal. Who sat next to you, and what did everyone call them?'
+  {id:'wedding',text:'Think of a family wedding. Who got married, when and where was it, and who stood beside them?'},
+  {id:'moving',text:'Who moved to a new town? What do you remember about the trip or the first few days there?'},
+  {id:'service',text:'Did anyone serve in the military? What did they tell you about their first assignment?'},
+  {id:'holidays',text:'Picture a holiday meal. Who sat next to you, and what did everyone call them?'}
  ],
  maternal:[
-  'What names did people use for the grandparents on your mother’s side? Where did they grow up?',
-  'Who were the aunts and uncles on this side? How was each one related to your mother?',
-  'Which surnames turn up in old letters or photographs on this side of the family?',
-  'Who remembers the family before a move or a wedding? What would they tell us?'
+  {id:'grandparents',text:'What names did people use for the grandparents on your mother’s side? Where did they grow up?'},
+  {id:'aunts',text:'Who were the aunts and uncles on this side? How was each one related to your mother?'},
+  {id:'letters',text:'Which surnames turn up in old letters or photographs on this side of the family?'},
+  {id:'before-a-move',text:'Who remembers the family before a move or a wedding? What would they tell us?'}
  ],
  paternal:[
-  'Where did your father grow up, and who lived with him when he was little?',
-  'What do you remember about your father’s parents? What names did they use before they married?',
-  'Did two relatives have the same name? How did the family tell them apart?',
-  'Who were your father’s siblings or cousins? Where did they spend time together?'
+  {id:'childhood',text:'Where did your father grow up, and who lived with him when he was little?'},
+  {id:'parents',text:'What do you remember about your father’s parents? What names did they use before they married?'},
+  {id:'namesakes',text:'Did two relatives have the same name? How did the family tell them apart?'},
+  {id:'cousins',text:'Who were your father’s siblings or cousins? Where did they spend time together?'}
  ]
 };
 let turn=0;
 function question(){
- const text=prompts[side][turn];
+ const {text,id}=prompts[side][turn];
+ $('#sendQuestion').textContent=navigator.share?'Share this question':'Copy question link';
+ $('#questionStatus').textContent='';
+ $('#questionLink').hidden=true;
+ $('#questionLink').value=new URL('./#ask-'+id,location.href).href;
+ if(ready&&location.hash.startsWith('#ask-'))history.replaceState(null,'','#ask-'+id);
  $('#question').textContent=text;
  $('#answer').href=contribute(labels[side]+' · '+text,'','questions').href;
 }
+// Only a fixed prompt identifier travels in an invitation. Leave search and form data behind.
+$('#sendQuestion').onclick=async()=>{
+ const url=$('#questionLink').value;
+ if(navigator.share){
+  try{await navigator.share({title:'A family question',text:$('#question').textContent,url});return}
+  catch(err){if(err.name==='AbortError')return}
+ }
+ if(url!==$('#questionLink').value)return;
+ try{
+  await navigator.clipboard.writeText(url);
+  if(url===$('#questionLink').value)$('#questionStatus').textContent='Link copied. Paste it into a message to a relative.';
+ }catch{
+  if(url!==$('#questionLink').value)return;
+  $('#questionStatus').textContent='Select and copy this link to send the question.';
+  $('#questionLink').hidden=false;$('#questionLink').select();
+ }
+};
 $('#another').onclick=()=>{turn=(turn+1)%prompts[side].length;question()};
 question();
 const guides=[
@@ -174,12 +196,12 @@ function draw(){
  diagram.append(el('p','hint','Select a person for their story, relatives and sources.'));
 }
 let observer=new ResizeObserver(()=>{});
-for(const button of document.querySelectorAll('[data-side]'))button.onclick=()=>{
- side=button.dataset.side;
- turn=0;question();
- for(const b of document.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',String(b===button));
+function chooseBranch(branch,index=0){
+ side=branch;turn=index;question();
+ for(const b of document.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',String(b.dataset.side===side));
  draw();
-};
+}
+for(const button of document.querySelectorAll('[data-side]'))button.onclick=()=>chooseBranch(button.dataset.side);
 function refs(item,target){
  const group=el('div','links');
  for(const id of item.sources||[]){const src=lookup.get('source-'+id);if(src)group.append(link(src.title,'#source-'+id))}
@@ -216,6 +238,17 @@ function section(rows,selector,kind){
 function route(){
  if(!ready)return;
  const key=location.hash.slice(1),entry=lookup.get(key);
+ if(key.startsWith('ask-')){
+  for(const [branch,items] of Object.entries(prompts)){
+   const index=items.findIndex(item=>'ask-'+item.id===key);
+   if(index<0)continue;
+   if(dialog.open)dialog.close();
+   chooseBranch(branch,index);
+   $('#askTitle').focus({preventScroll:true});
+   $('#questions').scrollIntoView({behavior:'instant'});
+   return;
+  }
+ }
  if(entry?.type==='guide')document.getElementById(key).open=true;
  if(!entry||!['person','source'].includes(entry.type)){
   if(dialog.open)dialog.close();

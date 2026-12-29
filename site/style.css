@@ -50,6 +50,10 @@ section:has(article,figure)>.fixLink{display:none}
 #questions,#notebooks{border-top:1px solid var(--rule);margin-top:28px;padding-top:28px}
 #question{font:normal clamp(22px,2.2vw,28px)/1.28 var(--serif);max-width:48ch;margin-top:14px}
 #questions .actions{gap:10px}
+#questions{scroll-margin-top:16px}
+#askTitle:focus{outline-offset:6px}
+#questionLink{width:100%;max-width:42em;font-size:17px;padding:12px}
+#questionStatus:not(:empty),#questions .hint{margin-top:14px;max-width:60ch}
 #notebooks>p,.guide p{max-width:68ch;margin:12px 0 20px}
 .guide{margin:0}.guide summary{font-size:clamp(22px,2.2vw,27px);line-height:1.2}
 .guide[open] summary{padding-bottom:4px}.guide .reference{display:inline-block;padding:10px 0;min-height:44px;font-size:16px}
