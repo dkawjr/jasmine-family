@@ -47,3 +47,12 @@ section{padding:40px 6%}.heading{gap:18px;margin-bottom:19px}.kicker{font-size:1
 @media(max-width:760px){.brand{font-size:20px;gap:4px}header{padding-inline:4%}#share{padding-inline:11px}.hero:after{background:linear-gradient(180deg,#fee3a9 22%,#fee3a9ee 39%,#fee3a9bb 49%,#fee3a900 67%)}}
 @media(max-width:360px){.brand{font-size:17px}.brand svg{width:20px}#share{padding-inline:7px}}
 section:has(article,figure)>.fixLink{display:none}
+#questions,#notebooks{border-top:1px solid var(--rule);margin-top:28px;padding-top:28px}
+#question{font:normal clamp(22px,2.2vw,28px)/1.28 var(--serif);max-width:48ch;margin-top:14px}
+#questions .actions{gap:10px}
+#notebooks>p,.guide p{max-width:68ch;margin:12px 0 20px}
+.guide{margin:0}.guide summary{font-size:clamp(22px,2.2vw,27px);line-height:1.2}
+.guide[open] summary{padding-bottom:4px}.guide .reference{display:inline-block;padding:10px 0;min-height:44px;font-size:16px}
+.guide .links{margin:2px 0 18px}.guide .fixLink{margin:0}
+#notebooks>.fixLink{margin-right:20px}#notes:not(:empty){margin-bottom:26px}
+@media(max-width:390px){#questions .actions .pill{width:100%}}

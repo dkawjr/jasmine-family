@@ -5,6 +5,61 @@ const link=(text,href,cls='')=>{const a=el('a',cls,text);a.href=href;a.rel='nore
 const dialog=$('#detail'),content=$('#content'),diagram=$('#diagram');
 let people={},data,lookup=new Map(),side='all',ready=false;
 const labels={maternal:'Mother’s side',paternal:'Father’s side',all:'Both sides'};
+// Questions invite an account. They are separate from statements about the family.
+const prompts={
+ all:[
+  'Think of a family wedding. Who got married, where was it, and who was standing beside them?',
+  'Who moved to a new town? What do you remember about the trip or the first few days there?',
+  'Did anyone serve in the military? What did they tell you about their first assignment?',
+  'Picture a holiday meal. Who sat next to you, and what did everyone call them?'
+ ],
+ maternal:[
+  'What names did people use for the grandparents on your mother’s side? Where did they grow up?',
+  'Who were the aunts and uncles on this side? How was each one related to your mother?',
+  'Which surnames turn up in old letters or photographs on this side of the family?',
+  'Who remembers the family before a move or a wedding? What would they tell us?'
+ ],
+ paternal:[
+  'Where did your father grow up, and who lived with him when he was little?',
+  'What do you remember about your father’s parents? What names did they use before they married?',
+  'Did two relatives have the same name? How did the family tell them apart?',
+  'Who were your father’s siblings or cousins? Where did they spend time together?'
+ ]
+};
+let turn=0;
+function question(){
+ const text=prompts[side][turn];
+ $('#question').textContent=text;
+ $('#answer').href=contribute(labels[side]+' · '+text,'','questions').href;
+}
+$('#another').onclick=()=>{turn=(turn+1)%prompts[side].length;question()};
+question();
+const guides=[
+ {id:'family-photo',title:'Who’s in the photograph?',
+  text:'Look at the photograph together. Ask who took it, what was happening and who is standing just outside the frame. Write down the names from left to right. If two people remember different names, tell us who remembers each one.',
+  prompt:'Who do you recognize, and how do you know them?',source:'Library of Congress · Oral histories',
+  url:'https://guides.loc.gov/family-history-for-kids/interviews'},
+ {id:'wedding',title:'Tracing both families through a wedding',
+  text:'A wedding program can name people missing from a marriage index. Look for the couple, witnesses and attendants. Ask how each person knew the couple. A shared surname alone can’t tell us who was related.',
+  prompt:'Where was the wedding, and how did the two families meet?',source:'National Archives · Starting a family history',
+  url:'https://www.archives.gov/riverside/how-to-begin-genealogical-research'},
+ {id:'navy-books',title:'Finding a sailor in a Navy yearbook',
+  text:'Look for the training center, year and company number on the cover or first page. The Navy Department Library lists The Anchor for San Diego, The Keel for Great Lakes and Rudder for Orlando. A group photograph or a handwritten dedication can help someone recognize a face.',
+  prompt:'Do you remember a training company, ship or shore station?',source:'Navy Department Library · Training yearbooks',
+  url:'https://www.history.navy.mil/research/library/cruise-books/naval-training-and-education-yearbooks.html'},
+ {id:'first-home',title:'Remembering a hometown',
+  text:'Start with the walk to school, a church, a neighborhood shop or a place everyone met. Ask who lived nearby and what changed when the family moved. A postmark or a school photograph may help date the story. Leave out private street addresses.',
+  prompt:'What town do you remember, who was there and about what year was it?',source:'National Archives · Family records',
+  url:'https://www.archives.gov/riverside/how-to-begin-genealogical-research'}
+];
+for(const g of guides){
+ const node=el('details','guide');
+ g.ref='guide-'+g.id;g.type='guide';node.id=g.ref;node.dataset.topic=g.title;
+ const links=el('div','links');
+ links.append(contribute(g.prompt,'Share a memory',g.ref),correction(g.title,g.ref));
+ node.append(el('summary','',g.title),el('p','',g.text),link(g.source,g.url,'reference'),links);
+ $('#guides').append(node);lookup.set(g.ref,g);
+}
 function contribute(topic,label,ref,action='story'){
  const params=new URLSearchParams({action,about:topic,from:ref});
  return link(label,$('#share').href+'#'+params);
@@ -22,13 +77,15 @@ function correction(topic,ref,excerpt=''){
 }
 
 function contextFor(node){
- const area=node.closest('[data-topic],section,details,.hero,aside,footer,header')||document.body;
+ const area=node.closest('[data-topic],section,details,#notebooks,#questions,.hero,aside,footer,header')||document.body;
  const topic=area.dataset.topic||area.querySelector('summary,h3,h2,h1')?.textContent.trim()||'Family archive';
  return [topic,area.dataset.ref||area.id||'top'];
 }
 for(const sec of document.querySelectorAll('main>section,#notebooks')){
  const spot=sec.id==='tree'?sec.querySelector('.actions'):sec;
- spot.append(correction(...contextFor(sec)));
+ const fix=correction(...contextFor(sec));
+ if(sec.id==='records')$('#notebooks').before(fix);
+ else spot.append(fix);
 }
 const dock=$('#helpDock'),pick=$('#pickFix'),cancel=$('#cancelFix'),invite=$('#contribute')
 function dockPosition(){
@@ -119,6 +176,7 @@ function draw(){
 let observer=new ResizeObserver(()=>{});
 for(const button of document.querySelectorAll('[data-side]'))button.onclick=()=>{
  side=button.dataset.side;
+ turn=0;question();
  for(const b of document.querySelectorAll('[data-side]'))b.setAttribute('aria-pressed',String(b===button));
  draw();
 };
@@ -158,7 +216,7 @@ function section(rows,selector,kind){
 function route(){
  if(!ready)return;
  const key=location.hash.slice(1),entry=lookup.get(key);
- if(key==='notebooks')$('#notebooks').open=true;
+ if(entry?.type==='guide')document.getElementById(key).open=true;
  if(!entry||!['person','source'].includes(entry.type)){
   if(dialog.open)dialog.close();
   if(entry||key==='notebooks')document.getElementById(key)?.scrollIntoView();
@@ -186,7 +244,11 @@ function search(){
  if(!q)return;
  for(const item of lookup.values()){
   const haystack=normalize([item.name,item.role,item.bio,item.title,item.date,item.text,item.citation,...(item.aliases||[])].join(' '));
-  if(haystack.includes(q))matches.append(link(item.name||item.title,'#'+item.ref));
+  if(haystack.includes(q)){
+   const a=link((item.type==='guide'?'Guide · ':'')+(item.name||item.title),'#'+item.ref);
+   if(item.type==='guide')a.onclick=()=>{document.getElementById(item.ref).open=true};
+   matches.append(a);
+  }
  }
  if(!matches.childNodes.length)matches.append(el('p','','No published matches yet. Try another spelling or add a relative.'));
 }
