@@ -11,7 +11,7 @@
 <meta name="description" content="Explore the family tree or share a story, photo or correction with Jasmine’s family.">
 <meta property="og:image" content="https://dkawjr.github.io/jasmine-family/swing.webp">
 <link rel="stylesheet" href="style.css">
-<script defer src="install.js"></script><script defer src="archive.js?v=4"></script><script defer src="app.js"></script>
+<script defer src="install.js"></script><script defer src="archive.js?v=5"></script><script defer src="app.js"></script>
 </head>
 <body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 42 44" fill="currentColor" aria-hidden="true"><path d="M20 38V19h2v19l11 4H9zM21 31 5 20l16 8 15-11-14 15z"/><ellipse cx="21" cy="10" rx="4" ry="9"/><ellipse cx="11" cy="15" rx="4" ry="9" transform="rotate(-40 11 15)"/><ellipse cx="31" cy="13" rx="4" ry="9" transform="rotate(40 31 13)"/><ellipse cx="8" cy="28" rx="7" ry="3" transform="rotate(25 8 28)"/><ellipse cx="34" cy="27" rx="8" ry="3" transform="rotate(-25 34 27)"/></svg>Family Archive</a>
 <nav aria-label="Archive"><a href="#tree">Tree</a><a href="#cool-lore">Cool Lore</a><a href="#stories">Timeline</a><a href="#places">Places</a><a href="#records">Records</a></nav>
@@ -31,10 +31,15 @@
 <div id="questions" aria-labelledby="askTitle">
 <h3 id="askTitle" tabindex="-1">Ask someone in the family</h3>
 <p id="question" aria-live="polite"></p>
-<div class="actions"><a class="pill solid" id="answer" href="https://jasmine-family-notes.dkawjr.chatgpt.site/">Tell this story</a><button class="pill" id="sendQuestion" type="button">Share this question</button><button class="pill" id="another" type="button">Another question</button></div>
+<div class="actions">
+<a class="pill solid" id="answer" href="https://jasmine-family-notes.dkawjr.chatgpt.site/">Tell this story</a>
+<a class="pill" id="answerRecord" href="https://jasmine-family-notes.dkawjr.chatgpt.site/#action=record">Add photos or records</a>
+<button class="pill" id="sendQuestion" type="button">Share this question</button>
+<button class="pill" id="another" type="button">Another question</button>
+</div>
 <p id="questionStatus" role="status"></p>
 <input id="questionLink" aria-label="Link to this question" readonly hidden>
-<p class="hint">Tap “Tell this story” and use your keyboard’s microphone to speak your answer. Your reply goes to a private inbox.</p>
+<p class="hint">You can speak your story using the microphone on your keyboard. Your story and files go to a private inbox.</p>
 </div></section>
 <section id="cool-lore"><div class="kicker">Family stories</div><div class="heading"><h2>Cool Lore</h2><a href="https://jasmine-family-notes.dkawjr.chatgpt.site/#action=story&about=Cool+Lore" class="pill">Add a story</a></div>
 <div id="loreList"></div></section>

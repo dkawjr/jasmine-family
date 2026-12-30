@@ -1,6 +1,6 @@
 const scope=self.registration.scope;
-const ns='jasmine-family-public-',cacheName=ns+'4';
-const core=['','style.css','app.js','install.js','archive.js?v=4','archive.json','people.json','manifest.webmanifest','swing.webp','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const ns='jasmine-family-public-',cacheName=ns+'5';
+const core=['','style.css','app.js','install.js','archive.js?v=5','archive.json','people.json','manifest.webmanifest','swing.webp','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const absolute=s=>new URL(s,scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName);

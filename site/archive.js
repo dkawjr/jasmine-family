@@ -10,7 +10,7 @@ const prompts={
  all:[
   {id:'wedding',text:'Think of a family wedding. Who got married, when and where was it, and who stood beside them?'},
   {id:'moving',text:'Who moved to a new town? What do you remember about the trip or the first few days there?'},
-  {id:'service',text:'Did anyone serve in the military? What did they tell you about their first assignment?'},
+  {id:'service',text:'Who served in the military? What work did they do, where were they stationed and about what year was it?'},
   {id:'holidays',text:'Picture a holiday meal. Who sat next to you, and what did everyone call them?'}
  ],
  maternal:[
@@ -35,7 +35,9 @@ function question(){
  $('#questionLink').value=new URL('./#ask-'+id,location.href).href;
  if(ready&&location.hash.startsWith('#ask-'))history.replaceState(null,'','#ask-'+id);
  $('#question').textContent=text;
- $('#answer').href=contribute(labels[side]+' · '+text,'','questions').href;
+ const topic=labels[side]+' · '+text;
+ $('#answer').href=contribute(topic,'','questions').href;
+ $('#answerRecord').href=contribute(topic,'','questions','record').href;
 }
 // Only a fixed prompt identifier travels in an invitation. Leave search and form data behind.
 $('#sendQuestion').onclick=async()=>{
